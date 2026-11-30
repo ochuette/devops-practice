@@ -7,7 +7,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: Run the app
-        run: python app.py
+      - name: Run tests
+        run: python -m unittest
       - name: Build Docker image
         run: docker build -t my-first-app .
