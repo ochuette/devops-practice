@@ -9,5 +9,14 @@ jobs:
       - uses: actions/checkout@v4
       - name: Run tests
         run: python -m unittest
-      - name: Build Docker image
-        run: docker build -t my-first-app .
+      - name: Log in to Docker Hub
+        uses: docker/login-action@v3
+        with:
+          username: ${{ secrets.DOCKERHUB_USERNAME }}
+          password: ${{ secrets.DOCKERHUB_TOKEN }}
+      - name: Build and push image
+        uses: docker/build-push-action@v6
+        with:
+          context: ./webapp
+          push: true
+          tags: ${{ secrets.DOCKERHUB_USERNAME }}/my-web-app:latest
